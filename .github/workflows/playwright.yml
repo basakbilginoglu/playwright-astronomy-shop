@@ -80,7 +80,7 @@ jobs:
         if: github.event_name != 'workflow_dispatch' || inputs.performance_test == 'smoke'
         run: |
           mkdir -p evidence/ci
-          
+          set -o pipefail
           docker run --rm --network host \
             -v "$GITHUB_WORKSPACE:/scripts" \
             -w /scripts \
