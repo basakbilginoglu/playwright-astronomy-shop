@@ -14,7 +14,7 @@ export const options = {
     http_req_duration: ['p(95)<5000'],
     checks: ['rate>0.99'],
     checkout_duration: ['p(95)<5000'],
-    successful_checkout_duration: ['p(95)<5000'],
+    successful_checkout_duration: ['p(95)<1'],
     checkout_error_rate: ['rate<0.01'],
   },
 };
