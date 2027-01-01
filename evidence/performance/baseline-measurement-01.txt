@@ -1,0 +1,101 @@
+ grafana/k6 run \
+  -e BASE_URL=http://host.docker.internal:8080 \
+  -e RUN_ID=baseline-measurement-01 \
+  /scripts/checkout-baseline.js
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/checkout-baseline.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 3 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m01.0s/10m0s  0/3 shared iters
+
+running (00m02.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m02.0s/10m0s  0/3 shared iters
+
+running (00m03.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m03.0s/10m0s  0/3 shared iters
+
+running (00m04.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m04.0s/10m0s  0/3 shared iters
+
+running (00m05.0s), 1/1 VUs, 1 complete and 0 interrupted iterations
+default   [  33% ] 1 VUs  00m05.0s/10m0s  1/3 shared iters
+
+running (00m06.0s), 1/1 VUs, 1 complete and 0 interrupted iterations
+default   [  33% ] 1 VUs  00m06.0s/10m0s  1/3 shared iters
+
+running (00m07.0s), 1/1 VUs, 1 complete and 0 interrupted iterations
+default   [  33% ] 1 VUs  00m07.0s/10m0s  1/3 shared iters
+
+
+  █ THRESHOLDS 
+
+    checkout_duration
+    ✓ 'p(95)<5000' p(95)=4125.788394
+
+    checkout_error_rate
+    ✓ 'rate<0.01' rate=0.00%
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<5000' p(95)=3.9s
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    successful_checkout_duration
+    ✓ 'p(95)<5000' p(95)=4125.788394
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 9       1.189665/s
+    checks_succeeded...: 100.00% 9 out of 9
+    checks_failed......: 0.00%   0 out of 9
+
+    ✓ Sepet başarıyla oluşturuldu
+    ✓ Checkout HTTP 200 döndürdü
+    ✓ Sipariş geçerli orderId içeriyor
+
+    CUSTOM
+    checkout_attempts..............: 3      0.396555/s
+    checkout_duration..............: avg=2506.474543 min=454.709375 med=2790.568043 max=4274.146211 p(90)=3977.430577 p(95)=4125.788394
+    checkout_error_rate............: 0.00%  0 out of 3
+    checkout_successes.............: 3      0.396555/s
+    successful_checkout_duration...: avg=2506.474543 min=454.709375 med=2790.568043 max=4274.146211 p(90)=3977.430577 p(95)=4125.788394
+
+    HTTP
+    http_req_duration..............: avg=1.26s       min=6.3ms      med=239.74ms    max=4.27s       p(90)=3.53s       p(95)=3.9s       
+      { expected_response:true }...: avg=1.26s       min=6.3ms      med=239.74ms    max=4.27s       p(90)=3.53s       p(95)=3.9s       
+    http_req_failed................: 0.00%  0 out of 6
+    http_reqs......................: 6      0.79311/s
+
+    EXECUTION
+    iteration_duration.............: avg=2.52s       min=461.26ms   med=2.81s     max=4.28s       p(90)=3.99s       p(95)=4.14s      
+    iterations.....................: 3      0.396555/s
+    vus............................: 1      min=1      max=1
+    vus_max........................: 1      min=1      max=1
+
+    NETWORK
+    data_received..................: 4.3 kB 574 B/s
+    data_sent......................: 2.4 kB 317 B/s
+
+
+
+
+running (00m07.6s), 0/1 VUs, 3 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m07.6s/10m0s  3/3 shared iters

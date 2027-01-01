@@ -1,0 +1,99 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/checkout-baseline.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 3 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS 
+
+    checkout_duration
+    ✓ 'p(95)<5000' p(95)=202.239887
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<5000' p(95)=176.81ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    successful_checkout_duration
+    ✓ 'p(95)<5000' p(95)=202.239887
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 9       25.297314/s
+    checks_succeeded...: 100.00% 9 out of 9
+    checks_failed......: 0.00%   0 out of 9
+
+    ✓ Sepet başarıyla oluşturuldu
+    ✓ Checkout HTTP 200 döndürdü
+    ✓ Sipariş geçerli orderId içeriyor
+
+    CUSTOM
+    checkout_duration..............: avg=102.586958 min=38.901  med=49.6675 max=219.192375 p(90)=185.2874 p(95)=202.239887
+    successful_checkout_duration...: avg=102.586958 min=38.901  med=49.6675 max=219.192375 p(90)=185.2874 p(95)=202.239887
+
+    HTTP
+    http_req_duration..............: avg=58.68ms    min=6.62ms  med=34.87ms max=219.19ms   p(90)=134.42ms p(95)=176.81ms  
+      { expected_response:true }...: avg=58.68ms    min=6.62ms  med=34.87ms max=219.19ms   p(90)=134.42ms p(95)=176.81ms  
+    http_req_failed................: 0.00%  0 out of 6
+    http_reqs......................: 6      16.864876/s
+
+    EXECUTION
+    iteration_duration.............: avg=118.53ms   min=45.78ms med=57.05ms max=252.77ms   p(90)=213.62ms p(95)=233.19ms  
+    iterations.....................: 3      8.432438/s
+
+    NETWORK
+    data_received..................: 4.3 kB 12 kB/s
+    data_sent......................: 2.3 kB 6.6 kB/s
+
+
+
+
+running (00m00.4s), 0/1 VUs, 3 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m00.4s/10m0s  3/3 shared iters
+RUN_ID: baseline-check-02
+Test: checkout-baseline.js
+VUs: 1
+Iterations: 3
+
+Checks:
+- Total: 9
+- Succeeded: 9 (%100)
+- Failed: 0 (%0)
+- Cart creation: Successful
+- Checkout HTTP 200: Successful
+- Valid orderId: Successful
+
+Checkout:
+- Average: 102.586958 ms
+- Median: 49.6675 ms
+- p90: 185.2874 ms
+- p95: 202.239887 ms
+- Max: 219.192375 ms
+
+Successful checkout:
+- Average: 102.586958 ms
+- p95: 202.239887 ms
+
+HTTP:
+- Average: 58.68 ms
+- p95: 176.81 ms
+- Failed requests: 0/6
+- Total requests: 6
+
+Iterations: 3/3

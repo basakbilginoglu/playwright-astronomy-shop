@@ -1,0 +1,70 @@
+       script: /scripts/checkout-smoke.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m01.0s/10m0s  0/1 shared iters
+
+
+  █ THRESHOLDS 
+
+    checkout_duration
+    ✓ 'p(95)<5000' p(95)=971.173168
+
+    checkout_error_rate
+    ✓ 'rate<0.01' rate=0.00%
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<5000' p(95)=925.2ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    successful_checkout_duration
+    ✓ 'p(95)<5000' p(95)=971.173168
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 3       2.909014/s
+    checks_succeeded...: 100.00% 3 out of 3
+    checks_failed......: 0.00%   0 out of 3
+
+    ✓ Sepet başarıyla oluşturuldu
+    ✓ Checkout HTTP 200 döndürdü
+    ✓ Sipariş geçerli orderId içeriyor
+
+    CUSTOM
+    checkout_attempts..............: 1      0.969671/s
+    checkout_duration..............: avg=971.173168 min=971.173168 med=971.173168 max=971.173168 p(90)=971.173168 p(95)=971.173168
+    checkout_error_rate............: 0.00%  0 out of 1
+    checkout_successes.............: 1      0.969671/s
+    successful_checkout_duration...: avg=971.173168 min=971.173168 med=971.173168 max=971.173168 p(90)=971.173168 p(95)=971.173168
+
+    HTTP
+    http_req_duration..............: avg=511.46ms   min=51.74ms    med=511.46ms   max=971.17ms   p(90)=879.23ms   p(95)=925.2ms   
+      { expected_response:true }...: avg=511.46ms   min=51.74ms    med=511.46ms   max=971.17ms   p(90)=879.23ms   p(95)=925.2ms   
+    http_req_failed................: 0.00%  0 out of 2
+    http_reqs......................: 2      1.939343/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.03s      min=1.03s      med=1.03s   max=1.03s      p(90)=1.03s      p(95)=1.03s     
+    iterations.....................: 1      0.969671/s
+    vus............................: 1      min=1      max=1
+    vus_max........................: 1      min=1      max=1
+
+    NETWORK
+    data_received..................: 1.4 kB 1.4 kB/s
+    data_sent......................: 786 B  762 B/s
+
+
+
+
+running (00m01.0s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m01.0s/10m0s  1/1 shared iters

@@ -1,27 +1,36 @@
 
 import http from 'k6/http';
 import { check } from 'k6';
-import { Trend } from 'k6/metrics';
+import { Trend, Counter, Rate } from 'k6/metrics';
 
 export const options = {
   vus: 1,
   iterations: 3,
+  summaryTrendStats: ['avg', 'min', 'med', 'max', 'p(90)', 'p(95)', 'p(99)'],
 
   thresholds: {
     http_req_failed: ['rate<0.01'],
     http_req_duration: ['p(95)<5000'],
     checks: ['rate>0.99'],
     checkout_duration: ['p(95)<5000'],
-   
+    successful_checkout_duration: ['p(95)<5000'],
+    checkout_error_rate: ['rate<0.01'],
   },
 };
 
 const BASE_URL = __ENV.BASE_URL || 'http://host.docker.internal:8080';
+const RUN_ID = __ENV.RUN_ID || `run-${Date.now()}`;
 
 const checkoutDuration = new Trend('checkout_duration');
+const successfulCheckoutDuration = new Trend('successful_checkout_duration');
+const cartPrepErrors = new Counter('cart_prep_errors');
+
+const checkoutAttempts = new Counter('checkout_attempts');
+const checkoutSuccesses = new Counter('checkout_successes');
+const checkoutErrorRate = new Rate('checkout_error_rate');
 
 export default function () {
-  const userId = `k6-user-${__VU}-${__ITER}`;
+  const userId = `k6-${RUN_ID}-${__VU}-${__ITER}`;
 
   // Sepete ürün ekleme
   const cartPayload = JSON.stringify({
@@ -42,9 +51,14 @@ export default function () {
     }
   );
 
-  check(cartResponse, {
+  const cartCreated = check(cartResponse, {
     'Sepet başarıyla oluşturuldu': (res) => res.status === 200,
   });
+
+  if (!cartCreated) {
+    cartPrepErrors.add(1);
+    return;
+  }
 
   // Checkout işlemi
   const checkoutPayload = JSON.stringify({
@@ -76,9 +90,32 @@ export default function () {
     }
   );
 
+  checkoutAttempts.add(1);
   checkoutDuration.add(checkoutResponse.timings.duration);
 
+  let orderId;
+
+  try {
+    orderId = JSON.parse(checkoutResponse.body).orderId;
+  } catch (error) {
+    orderId = null;
+  }
+
+  const checkoutSuccessful =
+    checkoutResponse.status === 200 &&
+    typeof orderId === 'string' &&
+    orderId.length > 0;
+
+  checkoutErrorRate.add(!checkoutSuccessful);
+
+  if (checkoutSuccessful) {
+    checkoutSuccesses.add(1);
+    successfulCheckoutDuration.add(checkoutResponse.timings.duration);
+  }
+
   check(checkoutResponse, {
-    'Sipariş başarıyla tamamlandı': (res) => res.status === 200,
+    'Checkout HTTP 200 döndürdü': (res) => res.status === 200,
+    'Sipariş geçerli orderId içeriyor': () =>
+      typeof orderId === 'string' && orderId.length > 0,
   });
 }

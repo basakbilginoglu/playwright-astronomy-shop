@@ -1,0 +1,154 @@
+-v "$PWD/performance:/scripts" \
+  grafana/k6 run \
+  -e BASE_URL=http://host.docker.internal:8080 \
+  -e RUN_ID=baseline-metrics-check \
+  /scripts/checkout-baseline.js
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/checkout-baseline.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 3 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m01.0s/10m0s  0/3 shared iters
+
+running (00m02.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m02.0s/10m0s  0/3 shared iters
+
+running (00m03.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m03.0s/10m0s  0/3 shared iters
+
+running (00m04.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m04.0s/10m0s  0/3 shared iters
+
+running (00m05.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m05.0s/10m0s  0/3 shared iters
+
+running (00m06.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m06.0s/10m0s  0/3 shared iters
+
+running (00m07.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m07.0s/10m0s  0/3 shared iters
+
+running (00m08.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m08.0s/10m0s  0/3 shared iters
+
+running (00m09.0s), 1/1 VUs, 1 complete and 0 interrupted iterations
+default   [  33% ] 1 VUs  00m09.0s/10m0s  1/3 shared iters
+
+running (00m10.0s), 1/1 VUs, 1 complete and 0 interrupted iterations
+default   [  33% ] 1 VUs  00m10.0s/10m0s  1/3 shared iters
+
+running (00m11.0s), 1/1 VUs, 1 complete and 0 interrupted iterations
+default   [  33% ] 1 VUs  00m11.0s/10m0s  1/3 shared iters
+
+running (00m12.0s), 1/1 VUs, 1 complete and 0 interrupted iterations
+default   [  33% ] 1 VUs  00m12.0s/10m0s  1/3 shared iters
+
+running (00m13.0s), 1/1 VUs, 1 complete and 0 interrupted iterations
+default   [  33% ] 1 VUs  00m13.0s/10m0s  1/3 shared iters
+
+running (00m14.0s), 1/1 VUs, 1 complete and 0 interrupted iterations
+default   [  33% ] 1 VUs  00m14.0s/10m0s  1/3 shared iters
+
+running (00m15.0s), 1/1 VUs, 2 complete and 0 interrupted iterations
+default   [  67% ] 1 VUs  00m15.0s/10m0s  2/3 shared iters
+
+running (00m16.0s), 1/1 VUs, 2 complete and 0 interrupted iterations
+default   [  67% ] 1 VUs  00m16.0s/10m0s  2/3 shared iters
+
+running (00m17.0s), 1/1 VUs, 2 complete and 0 interrupted iterations
+default   [  67% ] 1 VUs  00m17.0s/10m0s  2/3 shared iters
+
+running (00m18.0s), 1/1 VUs, 2 complete and 0 interrupted iterations
+default   [  67% ] 1 VUs  00m18.0s/10m0s  2/3 shared iters
+
+running (00m19.0s), 1/1 VUs, 2 complete and 0 interrupted iterations
+default   [  67% ] 1 VUs  00m19.0s/10m0s  2/3 shared iters
+
+running (00m20.0s), 1/1 VUs, 2 complete and 0 interrupted iterations
+default   [  67% ] 1 VUs  00m20.0s/10m0s  2/3 shared iters
+
+running (00m21.0s), 1/1 VUs, 2 complete and 0 interrupted iterations
+default   [  67% ] 1 VUs  00m21.0s/10m0s  2/3 shared iters
+
+running (00m22.0s), 1/1 VUs, 2 complete and 0 interrupted iterations
+default   [  67% ] 1 VUs  00m22.0s/10m0s  2/3 shared iters
+
+running (00m23.0s), 1/1 VUs, 2 complete and 0 interrupted iterations
+default   [  67% ] 1 VUs  00m23.0s/10m0s  2/3 shared iters
+
+running (00m24.0s), 1/1 VUs, 2 complete and 0 interrupted iterations
+default   [  67% ] 1 VUs  00m24.0s/10m0s  2/3 shared iters
+
+
+  █ THRESHOLDS 
+
+    checkout_duration
+    ✗ 'p(95)<5000' p(95)=9317.001875
+
+    checkout_error_rate
+    ✓ 'rate<0.01' rate=0.00%
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✗ 'p(95)<5000' p(95)=9.22s
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    successful_checkout_duration
+    ✗ 'p(95)<5000' p(95)=9317.001875
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 9       0.373534/s
+    checks_succeeded...: 100.00% 9 out of 9
+    checks_failed......: 0.00%   0 out of 9
+
+    ✓ Sepet başarıyla oluşturuldu
+    ✓ Checkout HTTP 200 döndürdü
+    ✓ Sipariş geçerli orderId içeriyor
+
+    CUSTOM
+    checkout_attempts..............: 3      0.124511/s
+    checkout_duration..............: avg=8005.398268 min=5898.56242 med=8736.084087 max=9381.548296 p(90)=9252.455454 p(95)=9317.001875
+    checkout_error_rate............: 0.00%  0 out of 3
+    checkout_successes.............: 3      0.124511/s
+    successful_checkout_duration...: avg=8005.398268 min=5898.56242 med=8736.084087 max=9381.548296 p(90)=9252.455454 p(95)=9317.001875
+
+    HTTP
+    http_req_duration..............: avg=4.01s       min=7.21ms     med=2.96s       max=9.38s       p(90)=9.05s       p(95)=9.22s      
+      { expected_response:true }...: avg=4.01s       min=7.21ms     med=2.96s       max=9.38s       p(90)=9.05s       p(95)=9.22s      
+    http_req_failed................: 0.00%  0 out of 6
+    http_reqs......................: 6      0.249022/s
+
+    EXECUTION
+    iteration_duration.............: avg=8.03s       min=5.9s       med=8.78s       max=9.4s        p(90)=9.27s       p(95)=9.34s      
+    iterations.....................: 3      0.124511/s
+    vus............................: 1      min=1      max=1
+    vus_max........................: 1      min=1      max=1
+
+    NETWORK
+    data_received..................: 4.3 kB 180 B/s
+    data_sent......................: 2.4 kB 99 B/s
+
+
+
+
+running (00m24.1s), 0/1 VUs, 3 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m24.1s/10m0s  3/3 shared iters
+time="2026-12-30T13:09:29Z" level=error msg="thresholds on metrics 'checkout_duration, http_req_duration, successful_checkout_duration' have been crossed"

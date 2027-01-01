@@ -1,7 +1,7 @@
 
 import http from 'k6/http';
 import { check } from 'k6';
-import { Trend } from 'k6/metrics';
+import { Trend, Counter, Rate } from 'k6/metrics';
 
 export const options = {
   stages: [
@@ -10,14 +10,27 @@ export const options = {
     { duration: '30s', target: 5 },
     { duration: '30s', target: 0 },
   ],
+
+  summaryTrendStats: ['avg', 'min', 'med', 'max', 'p(90)', 'p(95)', 'p(99)'],
+
+  thresholds: {
+    checkout_duration: ['p(95)<1'],
+  },
 };
 
 const BASE_URL = __ENV.BASE_URL || 'http://host.docker.internal:8080';
+const RUN_ID = __ENV.RUN_ID || `load-${Date.now()}`;
 
 const checkoutDuration = new Trend('checkout_duration');
+const successfulCheckoutDuration = new Trend('successful_checkout_duration');
+
+const cartPrepErrors = new Counter('cart_prep_errors');
+const checkoutAttempts = new Counter('checkout_attempts');
+const checkoutSuccesses = new Counter('checkout_successes');
+const checkoutErrorRate = new Rate('checkout_error_rate');
 
 export default function () {
-  const userId = `k6-user-${__VU}-${__ITER}`;
+  const userId = `k6-${RUN_ID}-${__VU}-${__ITER}`;
 
   const cartPayload = JSON.stringify({
     userId: userId,
@@ -42,6 +55,7 @@ export default function () {
   });
 
   if (!cartSuccess) {
+    cartPrepErrors.add(1);
     return;
   }
 
@@ -74,9 +88,32 @@ export default function () {
     }
   );
 
+  checkoutAttempts.add(1);
   checkoutDuration.add(checkoutResponse.timings.duration);
 
+  let orderId;
+
+  try {
+    orderId = JSON.parse(checkoutResponse.body).orderId;
+  } catch (error) {
+    orderId = null;
+  }
+
+  const checkoutSuccessful =
+    checkoutResponse.status === 200 &&
+    typeof orderId === 'string' &&
+    orderId.length > 0;
+
+  checkoutErrorRate.add(!checkoutSuccessful);
+
+  if (checkoutSuccessful) {
+    checkoutSuccesses.add(1);
+    successfulCheckoutDuration.add(checkoutResponse.timings.duration);
+  }
+
   check(checkoutResponse, {
-    'Sipariş başarıyla tamamlandı': (res) => res.status === 200,
+    'Checkout HTTP 200 döndürdü': (res) => res.status === 200,
+    'Sipariş geçerli orderId içeriyor': () =>
+      typeof orderId === 'string' && orderId.length > 0,
   });
 }
