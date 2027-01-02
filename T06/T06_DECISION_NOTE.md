@@ -1,11 +1,6 @@
 T06 — Checkout Performans Doğrulaması ve CI Kararı
 
-• Danışan: Başak Bilginoğlu
-• Mentor: Recep Alıcı
-• Dal / Pull Request: t06-checkout-performance-ci → main (PR #2)
-• Yayın Kararı: Koşullu Onay
-
-4. Tek Ödeme Kesintisi Deneyi ve Üçlü İstek Eşleştirmesi (Kriter 04)
+ Tek Ödeme Kesintisi Deneyi ve Üçlü İstek Eşleştirmesi (Kriter 04)
 
 Aynı 5 VU / 3m sabit yük profili altında (performance/checkout-fixed-load.js) yalnızca paymentUnreachable özellik bayrağı değiştirilerek üç ayrı koşu gerçekleştirilmiş ve ham çıktıları results/t06-outage/ dizininde saklanmıştır:
 
@@ -17,7 +12,7 @@ Kesinti
 Toparlanma
 	off	results/t06-outage/recovery-summary.json	58 / 19	%67.24	14736.32 ms	15004.04 ms	Bayrak kapatıldıktan sonra geçerli orderId üretimi ve sipariş başarısı geri döndü.
 
-4. Tek Ödeme Kesintisi Deneyi ve Üçlü İstek Eşleştirmesi (Kriter 04)E-Tablolar'a aktar
+ Tek Ödeme Kesintisi Deneyi ve Üçlü İstek Eşleştirmesi (Kriter 04)E-Tablolar'a aktar
 
 Süre Farkı Analizi
 
@@ -37,7 +32,7 @@ time="2027-01-01T16:55:45Z" level=info msg="FAILED CHECKOUT | status=500 | body=
 • 3. Jaeger Trace Kaydı: http://localhost:8080/jaeger/trace/83d5e82b19a97bbd55c37607101805a7
 	• oteldemo.CheckoutService/PlaceOrder span'ı içerisinde flagd sağlayıcısının paymentUnreachable = true (variant=on) döndürdüğü ve rpc error: code = Unavailable desc = name resolver error: produced zero addresses hatası nedeniyle kart çekme işleminin başarısız olduğu doğrulanmıştır.
 
-5. CI Smoke Kontrolü Kanıtları (Kriter 05)
+ CI Smoke Kontrolü Kanıtları (Kriter 05)
 
 • Demo Çalışma Eşiği ve Gerekçesi: Tek kullanıcılı smoke ve baseline ölçümlerinde başarılı sipariş süreleri 5 saniyenin altında tamamlandığı için demo çalışma eşiği successful_checkout_duration: ['p(95)<5000'] ve checkout_error_rate: ['rate<0.01'] olarak belirlenmiştir.
 • Geçen Koşu (Pass): GitHub Actions Run #53174900060
@@ -45,7 +40,7 @@ time="2027-01-01T16:55:45Z" level=info msg="FAILED CHECKOUT | status=500 | body=
 • Kontrollü Başarısız Koşu (Fail): GitHub Actions Run #53175588677
 	• Geçici olarak successful_checkout_duration: ['p(95)<1'] eşiği tanımlandığında Run k6 smoke test adımı eşik ihlali nedeniyle Process completed with exit code 99 ile durduruldu, ham çıktı k6-performance-results artifact'ı olarak saklandı ve deneme eşiği git revert ile geri alındı.
 
-6. Yayın Kararı Notu ve Kanıt Bağlantıları (Kriter 06)
+ Yayın Kararı Notu ve Kanıt Bağlantıları (Kriter 06)
 
 • Yayın Kararı: Koşullu Onay
 • Karar Gerekçesi: Düşük yük ve CI smoke koşullarında checkout akışı beklenen HTTP 200 durumunu ve geçerli orderId değerini üretmekte, paymentUnreachable kesintisi ortadan kalktığında toparlanabilmekte ve CI smoke eşik kapısı regresyonları otomatik yakalayabilmektedir. Ancak 5 VU sabit yükte görülen %67.24 – %85.96 oranındaki HTTP 504 zaman aşımları nedeniyle yayına yalnızca eşzamanlı yük sınırlarının korunması ve CI smoke eşiklerinin aktif tutulması şartıyla onay verilmektedir.
