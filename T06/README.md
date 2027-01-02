@@ -21,4 +21,3 @@ docker run --rm -i -e RUN_ID=t06-normal-01 -v "$(pwd):/work" -w /work grafana/k6
 
 # 3. CI Smoke kontrolü
 docker run --rm -i -e RUN_ID=t06-smoke-01 -v "$(pwd):/work" -w /work grafana/k6 run performance/checkout-smoke.js
-Kodu dikkatli kullanın.
