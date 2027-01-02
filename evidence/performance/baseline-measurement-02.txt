@@ -1,0 +1,85 @@
+ -e BASE_URL=http://host.docker.internal:8080 \
+  -e RUN_ID=baseline-measurement-02 \
+  /scripts/checkout-baseline.js
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/checkout-baseline.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 3 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 1/1 VUs, 1 complete and 0 interrupted iterations
+default   [  33% ] 1 VUs  00m01.0s/10m0s  1/3 shared iters
+
+running (00m02.0s), 1/1 VUs, 2 complete and 0 interrupted iterations
+default   [  67% ] 1 VUs  00m02.0s/10m0s  2/3 shared iters
+
+
+  █ THRESHOLDS 
+
+    checkout_duration
+    ✓ 'p(95)<5000' p(95)=910.908676
+
+    checkout_error_rate
+    ✓ 'rate<0.01' rate=0.00%
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<5000' p(95)=897.69ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    successful_checkout_duration
+    ✓ 'p(95)<5000' p(95)=910.908676
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 9       4.147216/s
+    checks_succeeded...: 100.00% 9 out of 9
+    checks_failed......: 0.00%   0 out of 9
+
+    ✓ Sepet başarıyla oluşturuldu
+    ✓ Checkout HTTP 200 döndürdü
+    ✓ Sipariş geçerli orderId içeriyor
+
+    CUSTOM
+    checkout_attempts..............: 3      1.382405/s
+    checkout_duration..............: avg=711.460126 min=383.057625 med=831.602251 max=919.720501 p(90)=902.096851 p(95)=910.908676
+    checkout_error_rate............: 0.00%  0 out of 3
+    checkout_successes.............: 3      1.382405/s
+    successful_checkout_duration...: avg=711.460126 min=383.057625 med=831.602251 max=919.720501 p(90)=902.096851 p(95)=910.908676
+
+    HTTP
+    http_req_duration..............: avg=361.1ms    min=6ms        med=201.27ms   max=919.72ms   p(90)=875.66ms   p(95)=897.69ms  
+      { expected_response:true }...: avg=361.1ms    min=6ms        med=201.27ms   max=919.72ms   p(90)=875.66ms   p(95)=897.69ms  
+    http_req_failed................: 0.00%  0 out of 6
+    http_reqs......................: 6      2.764811/s
+
+    EXECUTION
+    iteration_duration.............: avg=723.33ms   min=390.21ms   med=837.85ms   max=941.94ms   p(90)=921.12ms   p(95)=931.53ms  
+    iterations.....................: 3      1.382405/s
+    vus............................: 1      min=1      max=1
+    vus_max........................: 1      min=1      max=1
+
+    NETWORK
+    data_received..................: 4.3 kB 2.0 kB/s
+    data_sent......................: 2.4 kB 1.1 kB/s
+
+
+
+
+running (00m02.2s), 0/1 VUs, 3 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m02.2s/10m0s  3/3 shared iters

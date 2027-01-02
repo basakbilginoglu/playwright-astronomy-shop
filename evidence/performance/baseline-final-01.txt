@@ -1,0 +1,74 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /scripts/checkout-baseline.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 3 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS 
+
+    checkout_duration
+    ✓ 'p(95)<5000' p(95)=127.097995
+
+    checkout_error_rate
+    ✓ 'rate<0.01' rate=0.00%
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<5000' p(95)=115.86ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    successful_checkout_duration
+    ✓ 'p(95)<5000' p(95)=127.097995
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 9       38.10741/s
+    checks_succeeded...: 100.00% 9 out of 9
+    checks_failed......: 0.00%   0 out of 9
+
+    ✓ Sepet başarıyla oluşturuldu
+    ✓ Checkout HTTP 200 döndürdü
+    ✓ Sipariş geçerli orderId içeriyor
+
+    CUSTOM
+    checkout_attempts..............: 3      12.70247/s
+    checkout_duration..............: avg=72.363652 min=22.810333 med=59.693208 max=134.587416 p(90)=119.608574 p(95)=127.097995 p(99)=133.089532
+    checkout_error_rate............: 0.00%  0 out of 3
+    checkout_successes.............: 3      12.70247/s
+    successful_checkout_duration...: avg=72.363652 min=22.810333 med=59.693208 max=134.587416 p(90)=119.608574 p(95)=127.097995 p(99)=133.089532
+
+    HTTP
+    http_req_duration..............: avg=38.77ms   min=3.49ms    med=15.51ms   max=134.58ms   p(90)=97.14ms    p(95)=115.86ms   p(99)=130.84ms  
+      { expected_response:true }...: avg=38.77ms   min=3.49ms    med=15.51ms   max=134.58ms   p(90)=97.14ms    p(95)=115.86ms   p(99)=130.84ms  
+    http_req_failed................: 0.00%  0 out of 6
+    http_reqs......................: 6      25.40494/s
+
+    EXECUTION
+    iteration_duration.............: avg=78.67ms   min=26.52ms   med=63.75ms   max=145.73ms   p(90)=129.34ms   p(95)=137.53ms   p(99)=144.09ms  
+    iterations.....................: 3      12.70247/s
+
+    NETWORK
+    data_received..................: 4.3 kB 18 kB/s
+    data_sent......................: 2.3 kB 9.9 kB/s
+
+
+
+
+running (00m00.2s), 0/1 VUs, 3 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m00.2s/10m0s  3/3 shared iters

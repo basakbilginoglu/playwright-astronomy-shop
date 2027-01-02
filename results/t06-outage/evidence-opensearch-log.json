@@ -1,0 +1,25 @@
+{
+  "took" : 253,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 11,
+      "relation" : "eq"
+    },
+    "max_score" : 1.0,
+    "hits" : [
+      {
+        "_index" : "otel-logs-2027-01-01",
+        "_id" : "jI0t0qIBQVitALJGxp0b",
+        "_score" : 1.0,
+        "_source":{"attributes":{"data_stream":{"dataset":"default","namespace":"namespace","type":"record"},"user_currency":"USD","user_id":"k6-outage-normal-01-4-0"},"body":"[PlaceOrder]","instrumentationScope":{"name":"checkout"},"observedTimestamp":"2027-01-01T16:55:44.92219592Z","resource":{"host.arch":"arm64","host.cpu.cache.l2.size":"0","host.cpu.family":"","host.cpu.model.id":"0x000","host.cpu.model.name":"","host.cpu.stepping":"0","host.cpu.vendor.id":"Apple","host.name":"docker-desktop","os.description":"Linux e920e19a5ed4 7.0.14-linuxkit #1 SMP PREEMPT Fri Oct 30 13:45:20 UTC 2026 aarch64","os.type":"linux","service.criticality":"critical","service.name":"checkout","service.namespace":"opentelemetry-demo","service.version":"3.1.0","telemetry.sdk.language":"go","telemetry.sdk.name":"opentelemetry","telemetry.sdk.version":"1.47.0"},"severity":{"text":"INFO","number":9},"spanId":"e4b0d6489c47d7bb","@timestamp":"2027-01-01T16:55:43.684815878Z","traceId":"83d5e82b19a97bbd55c37607101805a7"}
+      }
+    ]
+  }
+}

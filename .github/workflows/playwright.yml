@@ -62,7 +62,7 @@ jobs:
             --env-file opentelemetry-demo/.env.override \
             -f opentelemetry-demo/compose.yaml \
             -f docker/compose.ci.yaml \
-            up -d --build --wait --wait-timeout 300 frontend
+            up -d --wait --wait-timeout 300 frontend
 
           curl --fail --silent --show-error \
             --retry 30 \
